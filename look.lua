@@ -993,7 +993,7 @@ end
 end
 
 FXLIST[5] = function(host, w, h, x, y)
-local cols = { Color3.fromRGB(255, 40, 90), Color3.fromRGB(40, 240, 255), resolve("Accent") }
+local cols = { Color3.fromRGB(0, 255, 0), Color3.fromRGB(0, 211, 0), Color3.fromRGB(0, 198, 0) }
 local made = {}
 for k = 1, 3 do
 task.delay((k - 1) * 0.05, function()
@@ -2101,11 +2101,16 @@ local SUBTITLE = "Yqantg Library V" .. tostring(self.Version)
 local STEPS = { "igniting crimson flash", "condensing cursed blood", "building interface", "syncing assets", "ready" }
 local LOAD = 2.1
 local CY = -64
-local CA, CB = Color3.fromRGB(222, 24, 52), Color3.fromRGB(255, 92, 104)
-local ICE = Color3.fromRGB(255, 208, 212)
-local DEEP, BLK = Color3.fromRGB(72, 0, 14), Color3.fromRGB(7, 1, 3)
+local CA, CB, CC = Color3.fromRGB(0, 255, 0), Color3.fromRGB(0, 211, 0), Color3.fromRGB(0, 198, 0)
+local ICE = Color3.fromRGB(205, 255, 205)
+local DEEP, BLK = Color3.fromRGB(0, 42, 8), Color3.fromRGB(1, 7, 3)
 local FINAL_STRIKE = false
-local function pick() return math.random() < 0.5 and CA or CB end
+local function pick()
+    local r = math.random()
+    if r < 0.15 then return CC end
+    if r < 0.30 then return CB end
+    return CA
+end
 
 local cam = workspace.CurrentCamera
 local vp = cam and cam.ViewportSize or Vector2.new(1280, 720)
@@ -2432,11 +2437,11 @@ letters[li] = { lb = lb, gh = gh, sc = sc }
 end
 local sub = create("TextLabel", {
 AnchorPoint = Vector2.new(.5, 0), Position = px(0, 100), Size = UDim2.fromOffset(460, 14), BackgroundTransparency = 1, Text = SUBTITLE,
-TextSize = 10, Font = Enum.Font.GothamBold, TextColor3 = Color3.fromRGB(255, 112, 124), TextTransparency = 1, ZIndex = 12, Parent = stage,
+TextSize = 10, Font = Enum.Font.GothamBold, TextColor3 = Color3.fromRGB(0, 211, 0), TextTransparency = 1, ZIndex = 12, Parent = stage,
 })
 local stepL = create("TextLabel", {
 AnchorPoint = Vector2.new(.5, 0), Position = px(0, 126), Size = UDim2.fromOffset(320, 14), BackgroundTransparency = 1, Text = "",
-TextSize = 11, Font = Enum.Font.Code, TextColor3 = Color3.fromRGB(255, 206, 212), ZIndex = 12, Parent = stage,
+TextSize = 11, Font = Enum.Font.Code, TextColor3 = Color3.fromRGB(205, 255, 205), ZIndex = 12, Parent = stage,
 })
 local barBg = create("Frame", { AnchorPoint = Vector2.new(.5, 0), Position = px(0, 150), Size = UDim2.fromOffset(240, 3), BackgroundColor3 = CA, BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 12, Parent = stage })
 local barFill = create("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = WHITE, BorderSizePixel = 0, ZIndex = 13, Parent = barBg })
@@ -2445,7 +2450,7 @@ local barHead = create("Frame", { AnchorPoint = Vector2.new(.5, .5), Position = 
 create("UIStroke", { Thickness = 2, Color = CA, Parent = barHead })
 local pct = create("TextLabel", {
 AnchorPoint = Vector2.new(.5, 0), Position = px(0, 160), Size = UDim2.fromOffset(240, 14), BackgroundTransparency = 1, Text = "0%",
-TextSize = 11, Font = Enum.Font.GothamBold, TextColor3 = Color3.fromRGB(255, 112, 124), TextTransparency = 1, ZIndex = 12, Parent = stage,
+TextSize = 11, Font = Enum.Font.GothamBold, TextColor3 = Color3.fromRGB(0, 211, 0), TextTransparency = 1, ZIndex = 12, Parent = stage,
 })
 local skipL = create("TextLabel", {
 AnchorPoint = Vector2.new(.5, 1), Position = UDim2.new(.5, 0, 1, -16), Size = UDim2.fromOffset(200, 12), BackgroundTransparency = 1,
