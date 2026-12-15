@@ -281,7 +281,7 @@ SubText= Color3.fromRGB(158, 158, 168),
 },
 Crimson = {
 Accent = Color3.fromRGB(255, 82, 96), Accent2 = Color3.fromRGB(200, 50, 70),
-Glow1  = Color3.fromRGB(255, 110, 120), Glow2   = Color3.fromRGB(20, 0, 2),
+Glow1  = Color3.fromRGB(0, 255, 0), Glow2   = Color3.fromRGB(20, 0, 2),
 Btn1   = Color3.fromRGB(96, 28, 38), Btn2    = Color3.fromRGB(22, 6, 9),
 Bg     = Color3.fromRGB(10, 5, 6), Side    = Color3.fromRGB(17, 8, 10),
 Panel  = Color3.fromRGB(24, 11, 14), Element = Color3.fromRGB(34, 16, 20),
@@ -5750,11 +5750,11 @@ if not decor or not decor.Parent then return end
 pcall(function()
 local ring = create("Frame", { AnchorPoint = Vector2.new(.5, .5), Position = UDim2.fromScale(.5, .5), Size = UDim2.fromOffset(60, 60), BackgroundTransparency = 1, ZIndex = 0, Parent = decor })
 corner(ring, 500)
-local rs = create("UIStroke", { Thickness = 6, Color = Color3.fromRGB(236, 28, 58), Parent = ring })
+local rs = create("UIStroke", { Thickness = 6, Color = Color3.fromRGB(0, 211, 0), Parent = ring })
 tween(ring, 0.8, { Size = UDim2.fromOffset(980, 980) }, Enum.EasingStyle.Quint)
 tween(rs, 0.8, { Transparency = 1, Thickness = 0.5 })
 for i = 1, 2 do
-local sl = create("Frame", { AnchorPoint = Vector2.new(.5, .5), Position = UDim2.fromScale(.5, .5), Size = UDim2.fromOffset(0, 3), Rotation = i == 1 and -18 or 22, BackgroundColor3 = i == 1 and Color3.fromRGB(236, 28, 58) or Color3.fromRGB(255, 110, 120), BorderSizePixel = 0, ZIndex = 0, Parent = decor })
+local sl = create("Frame", { AnchorPoint = Vector2.new(.5, .5), Position = UDim2.fromScale(.5, .5), Size = UDim2.fromOffset(0, 3), Rotation = i == 1 and -18 or 22, BackgroundColor3 = i == 1 and Color3.fromRGB(0, 211, 0) or Color3.fromRGB(0, 255, 0), BorderSizePixel = 0, ZIndex = 0, Parent = decor })
 tween(sl, 0.18, { Size = UDim2.fromOffset(900, 3) }, Enum.EasingStyle.Quint)
 task.delay(0.12, function() tween(sl, 0.35, { BackgroundTransparency = 1 }) end)
 task.delay(0.6, function() sl:Destroy() end)
@@ -6022,8 +6022,8 @@ return h
 end
 local hHand = hand(8, 2.4, WHITE, 7)
 local mHand = hand(12, 1.8, WHITE, 8)
-local sHand = hand(14, 1, Color3.fromRGB(255, 60, 70), 9)
-local pivot = create("Frame", { AnchorPoint = Vector2.new(.5, .5), Position = UDim2.fromScale(.5, .5), Size = UDim2.fromOffset(5, 5), BackgroundColor3 = Color3.fromRGB(255, 60, 70), BorderSizePixel = 0, ZIndex = 10, Parent = dial })
+local sHand = hand(14, 1, Color3.fromRGB(0, 255, 0), 9)
+local pivot = create("Frame", { AnchorPoint = Vector2.new(.5, .5), Position = UDim2.fromScale(.5, .5), Size = UDim2.fromOffset(5, 5), BackgroundColor3 = Color3.fromRGB(0, 255, 0), BorderSizePixel = 0, ZIndex = 10, Parent = dial })
 corner(pivot, 5)
 
 local dig = create("TextLabel", {
@@ -7328,9 +7328,9 @@ end
 local black = create("Frame", { AnchorPoint = Vector2.new(.5, .5), Position = UDim2.fromScale(.5, .5), Size = UDim2.fromOffset(OS + 6, OS + 6), BackgroundTransparency = 1, ZIndex = 49, Parent = orb })
 corner(black, 100)
 create("UIStroke", { Thickness = 3.5, Color = Color3.new(0, 0, 0), Transparency = 0.1, Parent = black })
-local BF_BLUE, BF_BLUE_D = Color3.fromRGB(236, 30, 60), Color3.fromRGB(96, 4, 22)
-local BF_GREEN, BF_GREEN_D = Color3.fromRGB(255, 104, 96), Color3.fromRGB(124, 14, 20)
-local BF_ICE, BF_MINT, BF_BLACK = Color3.fromRGB(255, 206, 210), Color3.fromRGB(255, 150, 162), Color3.fromRGB(6, 0, 2)
+local BF_BLUE, BF_BLUE_D = Color3.fromRGB(0, 255, 0), Color3.fromRGB(0, 34, 0)
+local BF_GREEN, BF_GREEN_D = Color3.fromRGB(0, 211, 0), Color3.fromRGB(0, 24, 0)
+local BF_ICE, BF_MINT, BF_BLACK = Color3.fromRGB(205, 255, 205), Color3.fromRGB(130, 255, 130), Color3.fromRGB(0, 4, 0)
 local BF_PAL = { BF_BLUE, BF_GREEN, BF_ICE, WHITE, BF_MINT }
 local function bfGrad(parent, c1, c2, d1, d2)
 return create("UIGradient", {
