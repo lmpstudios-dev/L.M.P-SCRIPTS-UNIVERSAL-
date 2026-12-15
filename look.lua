@@ -2096,8 +2096,8 @@ pcall(function() g.ScreenInsets = Enum.ScreenInsets.None end)
 Compat.mountGui(g)
 local TextService = svc("TextService")
 
-local TITLE = "YQANTG"
-local SUBTITLE = "Yqantg Library V" .. tostring(self.Version)
+local TITLE = "L.M.P - STUDIOS"
+local SUBTITLE = "Log Monitoring Platform - Beta"
 local STEPS = { "igniting crimson flash", "condensing cursed blood", "building interface", "syncing assets", "ready" }
 local LOAD = 2.1
 local CY = -64
