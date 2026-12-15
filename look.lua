@@ -525,7 +525,7 @@ local gui = self:_ensureGui()
 if not self._scrim or not self._scrim.Parent then
 local sc = Instance.new("TextButton")
 sc.Name = "YqantgScrim"; sc.Text = ""; sc.AutoButtonColor = false; sc.BorderSizePixel = 0
-sc.BackgroundColor3 = Color3.fromRGB(10, 0, 3); sc.BackgroundTransparency = 1
+sc.BackgroundColor3 = Color3.fromRGB(0, 10, 0); sc.BackgroundTransparency = 1
 sc.AnchorPoint = Vector2.new(0, 0); sc.Position = UDim2.new(0, 0, 0, -120); sc.Size = UDim2.new(1, 0, 1, 240)
 sc.ZIndex = 0; sc.Active = false; sc.Visible = false
 sc.Parent = gui
@@ -2186,7 +2186,7 @@ local f = create("Frame", {
 Position = UDim2.fromScale(0, top and 0 or .5), Size = UDim2.fromScale(1, .5), BackgroundColor3 = WHITE,
 BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 200, Parent = curtain,
 })
-create("UIGradient", { Color = ColorSequence.new(Color3.fromRGB(7, 1, 3), Color3.fromRGB(32, 2, 10)), Rotation = top and 90 or -90, Parent = f })
+create("UIGradient", { Color = ColorSequence.new(Color3.fromRGB(1, 7, 1), Color3.fromRGB(2, 32, 2)), Rotation = top and 90 or -90, Parent = f })
 return f
 end
 local topH, botH = half(true), half(false)
